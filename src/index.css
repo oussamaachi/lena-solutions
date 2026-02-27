@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ═══ COULEURS PRIMAIRES — Extraites du symbole losange ═══ */
+    --color-blue-light: #7ECFEA;
+    /* Losange haut — bleu ciel clair */
+    --color-cyan: #2EC4D6;
+    /* Intersection haut — cyan turquoise */
+    --color-blue-mid: #2B8FC9;
+    /* Losange milieu — bleu moyen */
+    --color-cyan-deep: #1BA8C5;
+    /* Intersection milieu — bleu cyan profond */
+    --color-blue-dark: #1A3A8F;
+    /* Losange bas — bleu marine profond */
+
+    /* ═══ COULEURS TEXTE LOGO ═══ */
+    --color-text-primary: #2D3142;
+    /* "LENA" — anthracite bleuté foncé */
+    --color-text-secondary: #3D4460;
+    /* "SOLUTIONS" — anthracite moyen */
+
+    /* ═══ DÉGRADÉ BANNIÈRE OFFICIEL ═══ */
+    --color-navy: #1D4E8F;
+    /* Bleu marine bannière gauche */
+    --color-teal: #00C896;
+    /* Vert-bleu bannière centre */
+    --color-mint: #00E5A0;
+    /* Vert menthe vif bannière droite */
+
+    /* ═══ PALETTE ÉTENDUE COHÉRENTE ═══ */
+    --color-primary: #1A3A8F;
+    /* Bleu marine — fonds sombres, autorité */
+    --color-primary-mid: #1D4E8F;
+    /* Bleu bannière — sections principales */
+    --color-accent: #2EC4D6;
+    /* Cyan turquoise — CTA, highlights */
+    --color-accent-mint: #00E5A0;
+    /* Vert menthe — hover, énergie, vie */
+    --color-accent-hot: #00C896;
+    /* Teal — hover secondaire */
+    --color-bg: #F5F8FF;
+    /* Blanc bleuté — background général */
+    --color-bg-alt: #EBF3FA;
+    /* Bleu très clair — sections alternées */
+    --color-dark: #0D1B3E;
+    /* Bleu nuit profond — footer, hero */
+    --color-text: #2D3142;
+    /* Anthracite bleuté — corps de texte */
+    --color-text-light: #6B7280;
+    /* Gris — sous-titres, méta */
+    --color-white: #FAFCFF;
+    /* Blanc cassé bleuté — texte sur fonds sombres */
+
+    /* ═══ DÉGRADÉS SIGNATURES ═══ */
+    --gradient-hero: linear-gradient(135deg, #0D1B3E 0%, #1A3A8F 50%, #1D4E8F 100%);
+    --gradient-banner: linear-gradient(to right, #1D4E8F, #00C896, #00E5A0);
+    --gradient-accent: linear-gradient(135deg, #2EC4D6, #00E5A0);
+    --gradient-symbol: linear-gradient(180deg, #7ECFEA, #2B8FC9, #1A3A8F);
+    --gradient-card: linear-gradient(135deg, #1A3A8F, #2EC4D6);
+    --gradient-overlay: linear-gradient(to top, #0D1B3E 0%, #1A3A8F60 60%, transparent 100%);
+    --gradient-glow: radial-gradient(ellipse, #2EC4D620, transparent 70%);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply text-transparent bg-clip-text bg-gradient-accent;
+  }
+
+  .text-gradient-symbol {
+    @apply text-transparent bg-clip-text bg-gradient-symbol;
+  }
+
+  .text-gradient-banner {
+    @apply text-transparent bg-clip-text bg-gradient-banner;
+  }
+
+  .bg-gradient-official {
+    background-image: var(--gradient-banner);
+  }
+
+  .hover-scale {
+    transition-property: transform;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.03);
+  }
+
+  .link-underline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    transition: transform 0.3s ease;
+  }
+
+  .link-underline:hover {
+    transform: translateY(-1px);
+  }
+
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background: var(--gradient-accent);
+    transition: width 0.3s ease;
+  }
+
+  .link-underline:hover::after {
+    width: 100%;
+  }
+
+  .magnetic-button {
+    @apply relative inline-flex items-center justify-center overflow-hidden rounded-full px-8 py-3.5 font-bold transition-all hover-scale;
+  }
+
+  .magnetic-button-primary {
+    @apply bg-gradient-official text-dark hover:shadow-lg hover:shadow-accent/20;
+  }
+
+  .magnetic-button-outline {
+    @apply bg-transparent border border-accent text-white;
+  }
+
+  .magnetic-button-outline:hover {
+    background-color: rgba(46, 196, 214, 0.1);
+    /* #2EC4D6 at 10% opacity */
+  }
+}

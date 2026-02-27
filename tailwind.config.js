@@ -1,0 +1,50 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        'blue-light': 'var(--color-blue-light)',
+        'cyan': 'var(--color-cyan)',
+        'blue-mid': 'var(--color-blue-mid)',
+        'cyan-deep': 'var(--color-cyan-deep)',
+        'blue-dark': 'var(--color-blue-dark)',
+        'text-primary': 'var(--color-text-primary)',
+        'text-secondary': 'var(--color-text-secondary)',
+        'navy': 'var(--color-navy)',
+        'teal': 'var(--color-teal)',
+        'mint': 'var(--color-mint)',
+        primary: 'var(--color-primary)',
+        'primary-mid': 'var(--color-primary-mid)',
+        accent: 'var(--color-accent)',
+        'accent-mint': 'var(--color-accent-mint)',
+        'accent-hot': 'var(--color-accent-hot)',
+        bg: 'var(--color-bg)',
+        'bg-alt': 'var(--color-bg-alt)',
+        dark: 'var(--color-dark)',
+        text: 'var(--color-text)',
+        'text-light': 'var(--color-text-light)',
+        white: 'var(--color-white)',
+      },
+      fontFamily: {
+        outfit: ['Outfit', 'sans-serif'],
+        playfair: ['Playfair Display', 'serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['DM Sans', 'sans-serif'],
+      },
+      backgroundImage: {
+        'gradient-hero': 'var(--gradient-hero)',
+        'gradient-banner': 'var(--gradient-banner)',
+        'gradient-accent': 'var(--gradient-accent)',
+        'gradient-symbol': 'var(--gradient-symbol)',
+        'gradient-card': 'var(--gradient-card)',
+        'gradient-overlay': 'var(--gradient-overlay)',
+        'gradient-glow': 'var(--gradient-glow)',
+      },
+    },
+  },
+  plugins: [],
+}
